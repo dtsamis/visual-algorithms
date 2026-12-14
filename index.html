@@ -30,10 +30,16 @@
   .card.soon-card{opacity:.75}
   footer{margin-top:44px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);padding-top:20px}
   footer a{color:var(--accent);text-decoration:none}
+
+  .lang-switch{display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px}
+  .lang-switch a{color:var(--muted);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:.9rem;font-weight:600}
+  .lang-switch a:hover{border-color:var(--accent);color:var(--text)}
+  .lang-switch a.current{background:var(--accent);color:#082f49;border-color:var(--accent)}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="lang-switch" aria-label="Language / Γλώσσα"><a href="index.html" class="current" aria-current="true">🇬🇧 English</a><a href="index-el.html">🇬🇷 Ελληνικά</a></nav>
   <h1>Visual Algorithms</h1>
   <p class="byline">by Dimitrios Tsamis</p>
 

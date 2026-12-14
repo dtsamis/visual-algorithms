@@ -21,7 +21,7 @@ making complex things visible.
 
 | Tutorial | Status |
 |---|---|
-| [AVL Trees — Insertions, Deletions & Rotations](avl-trees.html) | ✅ Live |
+| [AVL Trees — Insertions, Deletions & Rotations](avl-trees.html) · [🇬🇷 Ελληνικά](avl-trees-el.html) | ✅ Live |
 | Heaps (min/max) | Coming soon |
 | 2-3-4 Trees | Coming soon |
 | Disk Scheduling (SCAN / C-LOOK) | Coming soon |
@@ -37,4 +37,6 @@ is a single self-contained HTML file per tutorial — no build step, no
 dependencies — with a step-through player (keyboard, swipe, autoplay,
 progress, section labels).
 
-Live site: https://dtsamis.github.io/visual-algorithms/
+Live site: https://dtsamis.github.io/visual-algorithms/ · Greek: https://dtsamis.github.io/visual-algorithms/index-el.html
+
+Every page has a 🇬🇧 English / 🇬🇷 Ελληνικά flag switcher in the top corner.
