@@ -17,9 +17,9 @@
 <style>
 :root{color-scheme:dark;--bg:#0f172a;--panel:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
-main{max-width:980px;margin:0 auto;padding:24px 16px 48px}h1{font-size:clamp(24px,4vw,38px);margin:8px 0 4px}
-.byline{color:var(--muted);margin:0 0 4px}.note{color:var(--muted);font-size:14px;margin:0 0 18px}
-.stage{background:linear-gradient(160deg,#fdf6e3,#f7ecd2);border-radius:16px;padding:10px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+main{max-width:980px;margin:0 auto;padding:14px 12px 36px}h1{font-size:clamp(24px,4vw,38px);margin:8px 0 4px}
+.byline{color:var(--muted);margin:0 0 4px}.note{color:var(--muted);font-size:14px;margin:0 0 10px}
+.stage{background:linear-gradient(160deg,#fdf6e3,#f7ecd2);border-radius:14px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .stage svg{width:100%;height:auto;display:block}
 .node-label{font-size:30px;font-weight:600;fill:#1f2937;text-anchor:middle;dominant-baseline:central}
 .xyz-label{font-size:34px;font-weight:800;fill:#111827;text-anchor:middle;dominant-baseline:central}
@@ -27,8 +27,8 @@ main{max-width:980px;margin:0 auto;padding:24px 16px 48px}h1{font-size:clamp(24p
 .card{fill:#ffffff;stroke:#9BBB59;stroke-width:3}
 .card-title{font-size:52px;font-weight:800;fill:#1F497D;text-anchor:middle}
 .card-sub{font-size:26px;fill:#374151;text-anchor:middle}
-.meta{display:flex;justify-content:space-between;gap:12px;margin:16px 2px 6px;color:var(--accent);font-weight:700}
-.caption{font-size:18px;line-height:1.55;min-height:84px;margin:6px 2px 16px}
+.meta{display:flex;justify-content:space-between;gap:12px;margin:10px 2px 4px;color:var(--accent);font-weight:700}
+.caption{font-size:18px;line-height:1.55;min-height:60px;margin:4px 2px 12px}
 .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 button{background:var(--panel);color:var(--text);border:1px solid #334155;border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer}
 button:hover{border-color:var(--accent)}button:disabled{opacity:.4;cursor:default}
@@ -43,12 +43,19 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
 .lang-switch a:hover{border-color:var(--accent);color:var(--text)}
 .lang-switch a.current{background:var(--accent);color:#082f49;border-color:var(--accent)}
 
+
+.stage-wrap{position:relative}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:52px;height:76px;padding:0;font-size:42px;line-height:1;border-radius:14px;background:rgba(15,23,42,.8);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer}
+.nav-arrow.prev{left:8px}.nav-arrow.next{right:8px}
+.nav-arrow:hover:not(:disabled){background:var(--accent);color:#082f49;border-color:var(--accent)}
+.nav-arrow:disabled{opacity:.22;cursor:default}
+@media(max-width:640px){.nav-arrow{width:44px;height:64px;font-size:34px}.nav-arrow.prev{left:4px}.nav-arrow.next{right:4px}}
 </style></head><body><main>
 <nav class="lang-switch" aria-label="Language / Γλώσσα"><a href="avl-trees.html" class="current" aria-current="true">🇬🇧 English</a><a href="avl-trees-el.html">🇬🇷 Ελληνικά</a></nav>
 <h1>AVL Trees — Insertions, Deletions &amp; Rotations</h1>
 <p class="byline">by Dimitrios Tsamis · Visual Algorithms</p>
 <p class="note">Originally created as an animated tutorial in Greek; translated, redrawn and rebuilt for the web — one frame at a time, exactly as the original slides were meant to be clicked through.</p>
-<div class="stage" id="stage"></div>
+<div class="stage-wrap"><button class="nav-arrow prev" id="prevArrow" aria-label="Previous step">‹</button><div class="stage" id="stage"></div><button class="nav-arrow next" id="nextArrow" aria-label="Next step">›</button></div>
 <div class="meta"><span id="section"></span><span id="counter"></span></div>
 <p class="caption" id="caption"></p>
 <div class="controls">
@@ -65,14 +72,14 @@ const $=id=>document.getElementById(id);
 const grid=$('grid');
 STEPS.forEach((s,n)=>{const b=document.createElement('button');b.textContent=n+1;b.title=s.section+' — step '+(n+1);b.onclick=()=>go(n);grid.appendChild(b);});
 function go(n){i=Math.max(0,Math.min(STEPS.length-1,n));const s=STEPS[i];
- $('stage').innerHTML=s.svg;$('caption').textContent=s.caption;$('section').textContent=s.section;
+ $('stage').innerHTML=s.svg;const svg=$('stage').querySelector('svg');if(svg)svg.setAttribute('viewBox',svg.querySelector('.card')?'72 72 856 556':'36 44 952 684');$('caption').textContent=s.caption;$('section').textContent=s.section;
  $('counter').textContent='Step '+(i+1)+' / '+STEPS.length;$('slider').value=i+1;
  $('bar').style.width=((i+1)/STEPS.length*100)+'%';
- $('prev').disabled=i===0;$('next').disabled=i===STEPS.length-1;
+ $('prev').disabled=i===0;$('next').disabled=i===STEPS.length-1;$('prevArrow').disabled=i===0;$('nextArrow').disabled=i===STEPS.length-1;
  [...grid.children].forEach((b,n)=>b.classList.toggle('active',n===i));}
 function play(){if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play';return;}
  $('play').textContent='⏸ Pause';timer=setInterval(()=>{if(i>=STEPS.length-1){play();return;}go(i+1);},2600);}
-$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('play').onclick=play;
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('play').onclick=play;$('prevArrow').onclick=()=>go(i-1);$('nextArrow').onclick=()=>go(i+1);
 $('slider').oninput=e=>go(+e.target.value-1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft')go(i-1);
  else if(e.key===' '){e.preventDefault();play();}else if(e.key==='Home')go(0);else if(e.key==='End')go(STEPS.length-1);});
