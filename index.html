@@ -51,6 +51,12 @@
   .lang-switch a{color:var(--muted);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:.9rem;font-weight:600}
   .lang-switch a:hover{border-color:var(--accent);color:var(--text)}
   .lang-switch a.current{background:var(--accent);color:#082f49;border-color:var(--accent)}
+
+.share-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:30px;padding-top:18px;border-top:1px solid var(--border,#334155)}
+.share-row .share-label{color:var(--muted);font-weight:700;font-size:14px;margin-right:2px}
+.share-row a,.share-row button{display:inline-flex;align-items:center;min-height:40px;background:var(--panel,var(--surface));color:var(--text);border:1px solid var(--border,#334155);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;font-family:inherit;text-decoration:none;cursor:pointer}
+.share-row a:hover,.share-row button:hover{border-color:var(--accent);color:var(--accent)}
+.share-row button.copied{background:var(--accent);color:#082f49;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -147,7 +153,26 @@
     </div>
   </div>
 
-  <footer>
+  <div class="share-row" aria-label="Share">
+<span class="share-label">Share:</span>
+<a href="https://wa.me/?text=Visual%20Algorithms%20%E2%80%94%20by%20Dimitrios%20Tsamis%20https%3A%2F%2Fdtsamis.github.io%2Fvisual-algorithms%2Findex.html" target="_blank" rel="noopener noreferrer" aria-label="Share: WhatsApp">WhatsApp</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdtsamis.github.io%2Fvisual-algorithms%2Findex.html" target="_blank" rel="noopener noreferrer" aria-label="Share: Facebook">Facebook</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdtsamis.github.io%2Fvisual-algorithms%2Findex.html" target="_blank" rel="noopener noreferrer" aria-label="Share: LinkedIn">LinkedIn</a>
+<a href="https://twitter.com/intent/tweet?text=Visual%20Algorithms%20%E2%80%94%20by%20Dimitrios%20Tsamis&amp;url=https%3A%2F%2Fdtsamis.github.io%2Fvisual-algorithms%2Findex.html" target="_blank" rel="noopener noreferrer" aria-label="Share: X">X</a>
+<button type="button" data-copy-url="https://dtsamis.github.io/visual-algorithms/index.html" data-copied-label="Copied!" onclick="vaCopyLink(this)">Copy link</button>
+</div>
+<script>
+function vaCopyLink(btn){
+  var url=btn.getAttribute('data-copy-url');
+  function done(){var old=btn.textContent;btn.textContent=btn.getAttribute('data-copied-label');btn.classList.add('copied');
+    setTimeout(function(){btn.textContent=old;btn.classList.remove('copied');},2000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){vaCopyFallback(url);done();});}
+  else{vaCopyFallback(url);done();}
+}
+function vaCopyFallback(url){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}
+</script>
+<footer>
     <p>Originally created as animated tutorials in Greek; translated and rebuilt for the web. · <a href="https://www.linkedin.com/in/dimitriostsamis/">Dimitrios Tsamis on LinkedIn</a></p>
   </footer>
 </div>
