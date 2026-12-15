@@ -32,6 +32,8 @@
   .story p{margin:0 0 14px}
   .story p:last-child{margin-bottom:0}
   h2{font-size:1.3rem;margin:0 0 16px}
+  h2.section-title{margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  h2.section-title:first-of-type{margin-top:0}
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;text-decoration:none;color:var(--text);display:block;transition:border-color .15s,transform .15s}
   a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -64,38 +66,89 @@
     <p class="acknowledgements">Με ευχαριστίες στον Δρ. Αθανάσιο Λουκόπουλο, τον Δρ. Κωνσταντίνο Αντωνή, τον Δρ. Μιχάλη Σαβελώνα και τον Δρ. Δημήτριο Ιακωβίδη — των οποίων η σπουδαία διδασκαλία με ενέπνευσε.</p>
   </div>
 
-  <h2>Βοηθήματα</h2>
+  <h2 class="section-title">Δομές Δεδομένων</h2>
   <div class="cards">
     <a class="card" href="avl-trees-el.html">
       <span class="badge live">Διαθέσιμο</span>
       <h3>Δέντρα AVL</h3>
-      <p>Εισαγωγή, διαγραφή &amp; περιστροφές — 78 καρέ, μαζί με πλήρη άσκηση εξέτασης.</p>
+      <p>Εισαγωγή, διαγραφή &amp; περιστροφές — 78 καρέ, μαζί με πλήρη λυμένη άσκηση.</p>
     </a>
     <a class="card" href="heaps-el.html">
       <span class="badge live">Διαθέσιμο</span>
       <h3>Σωροί</h3>
-      <p>Σωροί ελαχίστων και μεγίστων, βήμα προς βήμα — 67 καρέ με πλήρη άσκηση εξέτασης.</p>
+      <p>Σωροί ελαχίστων και μεγίστων, βήμα προς βήμα — 67 καρέ με πλήρη λυμένη άσκηση.</p>
     </a>
     <a class="card" href="trees-234-el.html">
       <span class="badge live">Διαθέσιμο</span>
       <h3>Δέντρα 2-3-4</h3>
       <p>Δέντρα αναζήτησης πολλαπλών δρόμων και διάσπαση κόμβων, εισαγωγή προς εισαγωγή — 45 καρέ.</p>
     </a>
-    <a class="card" href="disk-scheduling-el.html">
-      <span class="badge live">Διαθέσιμο</span>
-      <h3>Χρονοπρογραμματισμός Δίσκου</h3>
-      <p>FCFS, SSTF, SCAN, C-SCAN, LOOK και C-LOOK — 83 καρέ, δες τον βραχίονα του δίσκου να κινείται.</p>
-    </a>
     <a class="card" href="hashing-el.html">
       <span class="badge live">Διαθέσιμο</span>
       <h3>Κατακερματισμός</h3>
       <p>Αντιμετώπιση συγκρούσεων με τετραγωνική δοκιμή και διπλό κατακερματισμό — 23 καρέ.</p>
     </a>
+  </div>
+
+  <h2 class="section-title">Λειτουργικά Συστήματα</h2>
+  <div class="cards">
     <a class="card" href="paging-el.html">
       <span class="badge live">Διαθέσιμο</span>
       <h3>Σελιδοποίηση</h3>
       <p>Σελιδοποίηση εικονικής μνήμης, πρόγραμμα προς πρόγραμμα, σελίδα προς σελίδα — 30 καρέ.</p>
     </a>
+    <a class="card" href="paging-2-el.html">
+      <span class="badge live">Διαθέσιμο</span>
+      <h3>Σελιδοποίηση 2</h3>
+      <p>Μετάφραση εικονικής σε φυσική διεύθυνση και χρόνος πρόσβασης, βήμα βήμα — 14 καρέ.</p>
+    </a>
+    <a class="card" href="disk-scheduling-el.html">
+      <span class="badge live">Διαθέσιμο</span>
+      <h3>Χρονοπρογραμματισμός Δίσκου</h3>
+      <p>FCFS, SSTF, SCAN, C-SCAN, LOOK και C-LOOK — 83 καρέ, δες τον βραχίονα του δίσκου να κινείται.</p>
+    </a>
+  </div>
+
+  <h2 class="section-title">Αλγόριθμοι</h2>
+  <div class="cards">
+    <a class="card" href="floyd-warshall-el.html">
+      <span class="badge live">Διαθέσιμο</span>
+      <h3>Floyd–Warshall</h3>
+      <p>Συντομότερες διαδρομές μεταξύ όλων των ζευγών, πίνακας αποστάσεων προς πίνακα αποστάσεων — 7 καρέ.</p>
+    </a>
+  </div>
+
+  <h2 class="section-title">Κατανεμημένα Συστήματα</h2>
+  <div class="cards">
+    <div class="card soon-card">
+      <span class="badge soon">Έρχεται σύντομα</span>
+      <h3>Le Lann</h3>
+      <p>Εκλογή αρχηγού σε δακτύλιο μίας κατεύθυνσης.</p>
+    </div>
+    <div class="card soon-card">
+      <span class="badge soon">Έρχεται σύντομα</span>
+      <h3>Chang &amp; Roberts</h3>
+      <p>Εκλογή αρχηγού, βελτιωμένη — το μήνυμα που επιβιώνει στον δακτύλιο.</p>
+    </div>
+    <div class="card soon-card">
+      <span class="badge soon">Έρχεται σύντομα</span>
+      <h3>Itai–Rodeh</h3>
+      <p>Εκλογή αρχηγού σε ανώνυμο δακτύλιο, 1981.</p>
+    </div>
+    <div class="card soon-card">
+      <span class="badge soon">Έρχεται σύντομα</span>
+      <h3>Raymond</h3>
+      <p>Αμοιβαίος αποκλεισμός με δέντρο επικάλυψης και ουρές FIFO.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Δίκτυα</h2>
+  <div class="cards">
+    <div class="card soon-card">
+      <span class="badge soon">Έρχεται σύντομα</span>
+      <h3>Υποδικτύωση</h3>
+      <p>Υποδικτύωση IPv4, βήμα βήμα.</p>
+    </div>
   </div>
 
   <footer>

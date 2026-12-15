@@ -27,6 +27,8 @@ making complex things visible.
 | [Disk Scheduling](disk-scheduling.html) · [🇬🇷 Ελληνικά](disk-scheduling-el.html) | ✅ Live |
 | [Hashing](hashing.html) · [🇬🇷 Ελληνικά](hashing-el.html) | ✅ Live |
 | [Paging](paging.html) · [🇬🇷 Ελληνικά](paging-el.html) | ✅ Live |
+| [Paging 2](paging-2.html) · [🇬🇷 Ελληνικά](paging-2-el.html) | ✅ Live |
+| [Floyd–Warshall](floyd-warshall.html) · [🇬🇷 Ελληνικά](floyd-warshall-el.html) | ✅ Live |
 
 ## How the rebuild works
 

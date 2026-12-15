@@ -32,6 +32,8 @@
   .story p{margin:0 0 14px}
   .story p:last-child{margin-bottom:0}
   h2{font-size:1.3rem;margin:0 0 16px}
+  h2.section-title{margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  h2.section-title:first-of-type{margin-top:0}
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;text-decoration:none;color:var(--text);display:block;transition:border-color .15s,transform .15s}
   a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -64,7 +66,7 @@
     <p class="acknowledgements">With thanks to Dr. Athanasios Loukopoulos, Dr. Konstantinos Antonis, Dr. Michalis Savelonas and Dr. Dimitrios Iakovidis — whose great teaching inspired me.</p>
   </div>
 
-  <h2>Tutorials</h2>
+  <h2 class="section-title">Data Structures</h2>
   <div class="cards">
     <a class="card" href="avl-trees.html">
       <span class="badge live">Live</span>
@@ -81,21 +83,72 @@
       <h3>2-3-4 Trees</h3>
       <p>Multiway search trees and node splitting, insertion by insertion — 45 frames.</p>
     </a>
-    <a class="card" href="disk-scheduling.html">
-      <span class="badge live">Live</span>
-      <h3>Disk Scheduling</h3>
-      <p>FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK — 83 frames, watch the disk arm move.</p>
-    </a>
     <a class="card" href="hashing.html">
       <span class="badge live">Live</span>
       <h3>Hashing</h3>
       <p>Collision handling with quadratic probing and double hashing — 23 frames.</p>
     </a>
+  </div>
+
+  <h2 class="section-title">Operating Systems</h2>
+  <div class="cards">
     <a class="card" href="paging.html">
       <span class="badge live">Live</span>
       <h3>Paging</h3>
       <p>Virtual memory paging, program by program, page by page — 30 frames.</p>
     </a>
+    <a class="card" href="paging-2.html">
+      <span class="badge live">Live</span>
+      <h3>Paging 2</h3>
+      <p>Virtual-to-physical address translation and access time, step by step — 14 frames.</p>
+    </a>
+    <a class="card" href="disk-scheduling.html">
+      <span class="badge live">Live</span>
+      <h3>Disk Scheduling</h3>
+      <p>FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK — 83 frames, watch the disk arm move.</p>
+    </a>
+  </div>
+
+  <h2 class="section-title">Algorithms</h2>
+  <div class="cards">
+    <a class="card" href="floyd-warshall.html">
+      <span class="badge live">Live</span>
+      <h3>Floyd–Warshall</h3>
+      <p>All-pairs shortest paths, distance matrix by distance matrix — 7 frames.</p>
+    </a>
+  </div>
+
+  <h2 class="section-title">Distributed Systems</h2>
+  <div class="cards">
+    <div class="card soon-card">
+      <span class="badge soon">Coming soon</span>
+      <h3>Le Lann</h3>
+      <p>Leader election in a unidirectional ring.</p>
+    </div>
+    <div class="card soon-card">
+      <span class="badge soon">Coming soon</span>
+      <h3>Chang &amp; Roberts</h3>
+      <p>Leader election, improved — the message that survives the ring.</p>
+    </div>
+    <div class="card soon-card">
+      <span class="badge soon">Coming soon</span>
+      <h3>Itai–Rodeh</h3>
+      <p>Leader election in an anonymous ring, 1981.</p>
+    </div>
+    <div class="card soon-card">
+      <span class="badge soon">Coming soon</span>
+      <h3>Raymond</h3>
+      <p>Mutual exclusion with a spanning tree and FIFO queues.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Network Concepts</h2>
+  <div class="cards">
+    <div class="card soon-card">
+      <span class="badge soon">Coming soon</span>
+      <h3>Subnetting</h3>
+      <p>IPv4 subnetting, worked step by step.</p>
+    </div>
   </div>
 
   <footer>
