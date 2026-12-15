@@ -14,7 +14,7 @@ modern web technology, I can finally rebuild those tutorials to their true
 potential: translated into English, redrawn as clean vector diagrams, and
 playable step by step in the browser.
 
-Teacher, seafarer, engineer, AI creator — one thread through all of it:
+Teacher, merchant navy officer, engineer, AI creator — one thread through all of it:
 making complex things visible.
 
 ## Tutorials
@@ -22,11 +22,11 @@ making complex things visible.
 | Tutorial | Status |
 |---|---|
 | [AVL Trees — Insertions, Deletions & Rotations](avl-trees.html) · [🇬🇷 Ελληνικά](avl-trees-el.html) | ✅ Live |
-| Heaps (min/max) | Coming soon |
-| 2-3-4 Trees | Coming soon |
-| Disk Scheduling (SCAN / C-LOOK) | Coming soon |
-| Hashing (quadratic probing) | Coming soon |
-| Paging (virtual memory) | Coming soon |
+| [Heaps](heaps.html) · [🇬🇷 Ελληνικά](heaps-el.html) | ✅ Live |
+| [2-3-4 Trees](trees-234.html) · [🇬🇷 Ελληνικά](trees-234-el.html) | ✅ Live |
+| [Disk Scheduling](disk-scheduling.html) · [🇬🇷 Ελληνικά](disk-scheduling-el.html) | ✅ Live |
+| [Hashing](hashing.html) · [🇬🇷 Ελληνικά](hashing-el.html) | ✅ Live |
+| [Paging](paging.html) · [🇬🇷 Ελληνικά](paging-el.html) | ✅ Live |
 
 ## How the rebuild works
 
